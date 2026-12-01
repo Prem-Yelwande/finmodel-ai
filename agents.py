@@ -21,6 +21,7 @@ from states import *
 from langchain_core.globals import set_verbose, set_debug
 from langgraph.graph import StateGraph
 from langgraph.constants import END
+from typing import Any
 
 load_dotenv()
 
@@ -46,8 +47,11 @@ llm1 = ChatMistralAI(
     temperature=0
 )
 
-def Doc_extractor():
-    """Create an agent that extracts structured financial data from documents."""
+def Doc_extractor() -> Any:
+    """Create an agent that extracts structured financial data from documents.
+
+    Returns a configured LangChain agent ready for document extraction tasks.
+    """
     return create_agent(
         model=llm1,
         tools=[file_type_detector, pdf_extractor],
@@ -55,8 +59,11 @@ def Doc_extractor():
         response_format=FinancialData
     )
 
-def Fin_analyst():
-    """Create an agent that produces financial analysis from extracted data."""
+def Fin_analyst() -> Any:
+    """Create an agent that produces financial analysis from extracted data.
+
+    Returns a configured LangChain agent ready for analysis tasks.
+    """
     return create_agent(
         model=llm,
         system_prompt=Financial_prompt(),
