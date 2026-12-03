@@ -27,9 +27,17 @@ load_dotenv()
 
 # Validate required API keys early for better error messages
 if not os.getenv("GROQ_API_KEY"):
-    raise ValueError("GROQ_API_KEY environment variable is not set. Please add it to your .env file.")
+    raise ValueError(
+        "GROQ_API_KEY environment variable is not set. "
+        "Create a .env file with GROQ_API_KEY=your_key or export it in your shell. "
+        "Get a key from https://console.groq.com/"
+    )
 if not os.getenv("MISTRA_AI_API_KEY"):
-    raise ValueError("MISTRA_AI_API_KEY environment variable is not set. Please add it to your .env file.")
+    raise ValueError(
+        "MISTRA_AI_API_KEY environment variable is not set. "
+        "Create a .env file with MISTRA_AI_API_KEY=your_key or export it in your shell. "
+        "Get a key from the Mistral AI console."
+    )
 
 # Primary LLM for financial analysis (fast, via Groq)
 # temperature=0 produces deterministic, reproducible outputs suitable for analysis
