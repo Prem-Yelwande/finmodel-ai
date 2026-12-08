@@ -44,6 +44,7 @@ Managed with [uv](https://docs.astral.sh/uv/). See `pyproject.toml` for the full
 - **Security:** Never commit API keys to the repository. Use a `.env` file (add it to `.gitignore`) and load via `python-dotenv` or similar. Example `.env` is not included to avoid accidental key exposure.
 - **Tip:** Quickly verify keys are loaded with `python -c "import os; print('GROQ:', bool(os.getenv('GROQ_API_KEY'))); print('MISTRAL:', bool(os.getenv('MISTRA_AI_API_KEY')))"`.
 - **Tip:** Create a `.env.example` with placeholder values (e.g. `GROQ_API_KEY=your_key_here`) and commit that instead of a real `.env`.
+- **Tip:** Wrap agent calls in try/except to gracefully handle missing keys or API rate limits during development.
 
 ## Next Steps
 - Implement the orchestration logic in `pipeline.py` to connect agents, states, and tools.
@@ -54,4 +55,4 @@ Managed with [uv](https://docs.astral.sh/uv/). See `pyproject.toml` for the full
 - Document required environment variables more fully (sample `.env.example`).
 - Add robust error handling for missing API keys or invalid documents.
 
-Updated: 2026-12-06
+Updated: 2026-12-08
