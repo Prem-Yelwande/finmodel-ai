@@ -41,6 +41,7 @@ if not os.getenv("MISTRA_AI_API_KEY"):
 
 # Primary LLM for financial analysis (fast, via Groq)
 # temperature=0 produces deterministic, reproducible outputs suitable for analysis
+# Model choice: openai/gpt-oss-120b balances speed and capability on Groq.
 llm = ChatGroq(
     model="openai/gpt-oss-120b",
     api_key=os.getenv("GROQ_API_KEY"),
@@ -49,6 +50,7 @@ llm = ChatGroq(
 
 # Secondary LLM for structured document extraction (via Mistral)
 # temperature=0 for consistent extraction results
+# mistral-small-latest is cost-effective for extraction tasks.
 llm1 = ChatMistralAI(
     model="mistral-small-latest",
     api_key=os.getenv("MISTRA_AI_API_KEY"),
