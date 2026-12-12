@@ -95,9 +95,13 @@ def docx_extractor(file_path: str) -> str:
 
 @tool
 def csv_extractor(file_path: str) -> str:
-    """Extract data from a CSV file."""
+    """Extract data from a CSV file. Handles common encoding issues gracefully."""
     path = _require_existing_file(file_path)
-    dataframe = pd.read_csv(path)
+    try:
+        dataframe = pd.read_csv(path, encoding="utf-8")
+    except UnicodeDecodeError:
+        # Fallback for files with different encodings
+        dataframe = pd.read_csv(path, encoding="latin-1")
     if dataframe.empty:
         return "CSV file has no rows."
     return dataframe.to_string(index=False)
