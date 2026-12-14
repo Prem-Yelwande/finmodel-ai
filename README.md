@@ -45,6 +45,7 @@ Managed with [uv](https://docs.astral.sh/uv/). See `pyproject.toml` for the full
 - **Tip:** Quickly verify keys are loaded with `python -c "import os; print('GROQ:', bool(os.getenv('GROQ_API_KEY'))); print('MISTRAL:', bool(os.getenv('MISTRA_AI_API_KEY')))"`.
 - **Tip:** Create a `.env.example` with placeholder values (e.g. `GROQ_API_KEY=your_key_here`) and commit that instead of a real `.env`.
 - **Tip:** Wrap agent calls in try/except to gracefully handle missing keys or API rate limits during development.
+- **Tip:** You can also load keys from a `.env` file using `uv run --env-file .env python main.py` if you prefer not to export them in the shell.
 
 ## Next Steps
 - Implement the orchestration logic in `pipeline.py` to connect agents, states, and tools.
@@ -55,4 +56,4 @@ Managed with [uv](https://docs.astral.sh/uv/). See `pyproject.toml` for the full
 - Document required environment variables more fully (sample `.env.example`).
 - Add robust error handling for missing API keys or invalid documents.
 
-Updated: 2026-12-08
+Updated: 2026-12-14
