@@ -14,6 +14,7 @@ Suggested implementation outline:
 5. Return a typed result dictionary with key insights and citations.
 """
 
+from pathlib import Path
 from typing import Dict, Any
 
 
@@ -28,9 +29,21 @@ def run_pipeline(document_path: str) -> Dict[str, Any]:
 
     Raises:
         NotImplementedError: Until the pipeline is fully implemented.
-        FileNotFoundError: If the document path does not exist (future).
+        FileNotFoundError: If the document path does not exist.
         ValueError: If the document format is unsupported (future).
     """
+    # Early validation so callers get a clear error before the unimplemented path.
+    path = Path(document_path)
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Document not found: {document_path}. "
+            "Please provide a valid path to a PDF, DOCX, or other supported file."
+        )
+    if not path.is_file():
+        raise ValueError(
+            f"Path is not a file: {document_path}. Expected a document file."
+        )
+
     # Future implementation should wire together tools.py extractors,
     # states.py models, and agents.py orchestration.
     # Suggested flow:
