@@ -42,6 +42,7 @@ if not os.getenv("MISTRA_AI_API_KEY"):
 # Primary LLM for financial analysis (fast, via Groq)
 # temperature=0 produces deterministic, reproducible outputs suitable for analysis
 # Model choice: openai/gpt-oss-120b balances speed and capability on Groq.
+# Note: temperature=0 is recommended for financial tasks to avoid non-deterministic numbers.
 llm = ChatGroq(
     model="openai/gpt-oss-120b",
     api_key=os.getenv("GROQ_API_KEY"),
@@ -51,6 +52,7 @@ llm = ChatGroq(
 # Secondary LLM for structured document extraction (via Mistral)
 # temperature=0 for consistent extraction results
 # mistral-small-latest is cost-effective for extraction tasks.
+# Lower temperature reduces variability in structured outputs.
 llm1 = ChatMistralAI(
     model="mistral-small-latest",
     api_key=os.getenv("MISTRA_AI_API_KEY"),
@@ -61,6 +63,7 @@ def Doc_extractor() -> Any:
     """Create an agent that extracts structured financial data from documents.
 
     Returns a configured LangChain agent ready for document extraction tasks.
+    Call this after ensuring MISTRA_AI_API_KEY is set.
     """
     return create_agent(
         model=llm1,
@@ -73,6 +76,7 @@ def Fin_analyst() -> Any:
     """Create an agent that produces financial analysis from extracted data.
 
     Returns a configured LangChain agent ready for analysis tasks.
+    Call this after ensuring GROQ_API_KEY is set.
     """
     return create_agent(
         model=llm,
