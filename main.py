@@ -56,6 +56,7 @@ def main() -> None:
     print()
     print("Tip: create a .env file with GROQ_API_KEY and MISTRAL_AI_API_KEY before importing agents.")
     print("Tip: run this script from the repository root so relative paths resolve correctly.")
+    print("Tip: Load keys with python-dotenv (pip install python-dotenv) for convenience.")
 
 
 if __name__ == "__main__":
