@@ -20,6 +20,7 @@ def _require_existing_file(file_path: str) -> Path:
 def file_type_detector(file_path: str) -> Dict[str, str]:
     """
     Detect the uploaded file type and return the extraction tool that should be used for processing it.
+    Returns a dict with status, and either next_tool or an error message.
     """
     if not file_path or not str(file_path).strip():
         return {
@@ -50,7 +51,7 @@ def file_type_detector(file_path: str) -> Dict[str, str]:
         return {
             "status": "error",
             "file_type": extension or "(none)",
-            "message": f"Unsupported file type. Supported types: {supported}.",
+            "message": f"Unsupported file type '{extension}'. Supported types: {supported}. Please convert the file or upload a supported format.",
         }
 
     return {
@@ -63,16 +64,16 @@ def file_type_detector(file_path: str) -> Dict[str, str]:
 
 @tool
 def pdf_extractor(file_path: str) -> str:
-    """Extract text from a PDF file."""
+    """Extract text from a PDF file. Returns empty-indicator string if no text is found."""
     path = _require_existing_file(file_path)
     documents = PyPDFLoader(str(path)).load()
     text = "\n".join(document.page_content for document in documents).strip()
-    return text or "No extractable text found in PDF."
+    return text or "No extractable text found in PDF. The file may be image-based or encrypted."
 
 
 @tool
 def excel_extractor(file_path: str) -> str:
-    """Extract data from an Excel file."""
+    """Extract data from an Excel file. Includes all sheets."""
     path = _require_existing_file(file_path)
     excel_file = pd.ExcelFile(path)
     parts = []
@@ -100,7 +101,7 @@ def csv_extractor(file_path: str) -> str:
     try:
         dataframe = pd.read_csv(path, encoding="utf-8")
     except UnicodeDecodeError:
-        # Fallback for files with different encodings
+        # Fallback for files with different encodings (common in older exports)
         dataframe = pd.read_csv(path, encoding="latin-1")
     if dataframe.empty:
         return "CSV file has no rows."
