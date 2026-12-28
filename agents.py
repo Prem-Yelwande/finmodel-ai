@@ -26,6 +26,7 @@ from typing import Any
 load_dotenv()
 
 # Validate required API keys early for better error messages
+# This fails fast at import time so developers know immediately if setup is incomplete.
 if not os.getenv("GROQ_API_KEY"):
     raise ValueError(
         "GROQ_API_KEY environment variable is not set. "
@@ -43,6 +44,7 @@ if not os.getenv("MISTRA_AI_API_KEY"):
 # temperature=0 produces deterministic, reproducible outputs suitable for analysis
 # Model choice: openai/gpt-oss-120b balances speed and capability on Groq.
 # Note: temperature=0 is recommended for financial tasks to avoid non-deterministic numbers.
+# Lower temperature reduces variability in numeric extractions and summaries.
 llm = ChatGroq(
     model="openai/gpt-oss-120b",
     api_key=os.getenv("GROQ_API_KEY"),
