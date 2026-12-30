@@ -48,6 +48,7 @@ Managed with [uv](https://docs.astral.sh/uv/). See `pyproject.toml` for the full
 - **Tip:** You can also load keys from a `.env` file using `uv run --env-file .env python main.py` if you prefer not to export them in the shell.
 - **Tip:** Double-check the exact variable name `MISTRA_AI_API_KEY` (not MISTRAL) matches the code in agents.py to avoid runtime KeyError.
 - **Tip:** Verify API key connectivity early with a minimal test call before running full document pipelines to catch authentication or rate-limit issues.
+- **Tip:** After setting keys, run `uv run python -c "import os; assert os.getenv('GROQ_API_KEY'); assert os.getenv('MISTRA_AI_API_KEY'); print('Keys loaded successfully')"` to confirm they are available in the environment.
 
 ## Next Steps
 - Implement the orchestration logic in `pipeline.py` to connect agents, states, and tools.
@@ -58,4 +59,4 @@ Managed with [uv](https://docs.astral.sh/uv/). See `pyproject.toml` for the full
 - Document required environment variables more fully (sample `.env.example`).
 - Add robust error handling for missing API keys or invalid documents.
 
-Updated: 2026-12-24
+Updated: 2026-12-30
