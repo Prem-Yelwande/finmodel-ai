@@ -45,6 +45,13 @@ def main() -> None:
     else:
         print("All core modules are present in the current directory.")
 
+    # Helpful check for environment configuration
+    env_example = Path(".env.example")
+    if env_example.is_file():
+        print("Found .env.example — copy it to .env and fill in your API keys.")
+    else:
+        print("Tip: create a .env.example documenting required keys (GROQ_API_KEY, MISTRAL_AI_API_KEY, etc.).")
+
     print()
     print("Suggested next steps:")
     print("  - Finalize extraction tools and add error handling")
@@ -57,6 +64,7 @@ def main() -> None:
     print("Tip: create a .env file with GROQ_API_KEY and MISTRAL_AI_API_KEY before importing agents.")
     print("Tip: run this script from the repository root so relative paths resolve correctly.")
     print("Tip: Load keys with python-dotenv (pip install python-dotenv) for convenience.")
+    print("Tip: Never commit real API keys; use .env (gitignored) and .env.example as a template.")
 
 
 if __name__ == "__main__":
