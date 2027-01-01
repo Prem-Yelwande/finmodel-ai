@@ -37,7 +37,8 @@ def run_pipeline(document_path: str) -> Dict[str, Any]:
     if not path.exists():
         raise FileNotFoundError(
             f"Document not found: {document_path}. "
-            "Please provide a valid path to a PDF, DOCX, or other supported file."
+            "Please provide a valid path to a PDF, DOCX, CSV, or Excel file. "
+            "Check that the file exists and the path is correct (absolute or relative to cwd)."
         )
     if not path.is_file():
         raise ValueError(
